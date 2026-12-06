@@ -1,0 +1,36 @@
+数据: 159 程序, 15900 phases, 测试 30 程序
+
+=== C/D. 特征拆分与安慰剂 (held-out) ===
+  base 18                                      n=30  MAPE=  20.37%
+  + top-down 8                                 n=30  MAPE=  20.14%
+  + cache/mem 7                                n=30  MAPE=  16.77%
+  + all rich 15                                n=30  MAPE=  14.51%
+  placebo draw 0 (seed 0)                      n=30  MAPE=  19.30%
+  placebo draw 1 (seed 1)                      n=30  MAPE=  19.70%
+  placebo draw 2 (seed 2)                      n=30  MAPE=  19.72%
+  placebo draw 3 (seed 3)                      n=30  MAPE=  19.12%
+  placebo draw 4 (seed 4)                      n=30  MAPE=  20.95%
+  placebo draw 5 (seed 5)                      n=30  MAPE=  19.68%
+  placebo draw 6 (seed 6)                      n=30  MAPE=  19.34%
+  placebo draw 7 (seed 7)                      n=30  MAPE=  19.88%
+  placebo draw 8 (seed 8)                      n=30  MAPE=  19.59%
+  placebo draw 9 (seed 9)                      n=30  MAPE=  20.16%
+  placebo draw 10 (seed 10)                    n=30  MAPE=  20.04%
+  placebo draw 11 (seed 11)                    n=30  MAPE=  19.89%
+  placebo draw 12 (seed 12)                    n=30  MAPE=  20.00%
+  placebo draw 13 (seed 13)                    n=30  MAPE=  19.36%
+  placebo draw 14 (seed 14)                    n=30  MAPE=  19.84%
+  placebo draw 15 (seed 15)                    n=30  MAPE=  20.19%
+  placebo draw 16 (seed 16)                    n=30  MAPE=  20.25%
+  placebo draw 17 (seed 17)                    n=30  MAPE=  20.04%
+  placebo draw 18 (seed 18)                    n=30  MAPE=  18.56%
+  placebo draw 19 (seed 19)                    n=30  MAPE=  18.60%
+  placebo 20 次置换: mean=19.71%  min=18.56%  max=20.95%  p2.5=18.58%  p97.5=20.62%  sd=0.56%
+  placebo 逐程序 APE 的置换均值 MAPE=19.71%
+  配对 bootstrap (APE18 - APE变体, 正值=变体更好):
+  Δ vs base [+ top-down 8              ] =  +0.23 pp  95% CI [ -2.52,  +3.16]  positive 0.5608  (n_boot=5000, seed=0)
+  Δ vs base [+ cache/mem 7             ] =  +3.61 pp  95% CI [ +0.40,  +7.76]  positive 0.9898  (n_boot=5000, seed=0)
+  Δ vs base [+ all rich 15             ] =  +5.87 pp  95% CI [ +2.04, +10.72]  positive 0.9998  (n_boot=5000, seed=0)
+  Δ vs base [placebo                   ] =  +0.66 pp  95% CI [ -0.28,  +1.92]  positive 0.8920  (n_boot=5000, seed=0)
+
+总用时 443s

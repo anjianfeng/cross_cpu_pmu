@@ -1,0 +1,7 @@
+数据 data/phase_rich.csv.gz: 159 程序, 15900 phases, 特征集 ['18', '33'], jobs=12
+
+  GBDT 300/4/0.05 [18 feats]         n=159  MAPE=  17.97% [15.16,21.17] med= 12.50% sMAPE= 17.78% slope=0.996 oracle= 1.09% biasCorr=+0.994
+  GBDT 300/4/0.05 [33 feats]         n=159  MAPE=  17.38% [14.49,20.72] med= 13.55% sMAPE= 16.94% slope=0.996 oracle= 1.04% biasCorr=+0.993
+
+逐程序结果已写入 /mnt/WD_6T/anjf/PMU/paper1/Round1Review/Revision_v1/experiments/lopo_same_source.csv
+总用时 643s

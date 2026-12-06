@@ -1,0 +1,19 @@
+held-out: 训练 131 程序, 测试 30 程序 {'MiBench': 15, 'SD-VBS': 8, 'SPEC': 7}, 16100 phases, 18 特征
+data=data/phase_ir  features=18  n_train=131
+
+  (训练集常数比值 = 10^0.3384 = 2.180)
+  常数比值基线                             MAPE=  29.16%  med=  28.10%  sMAPE=  25.80%  95%CI=[23.46,35.32]
+  Ridge α=1 [base18]                 MAPE=  36.74%  med=  25.51%  sMAPE=  28.80%  95%CI=[25.43,49.14]
+  Lasso α=0.001 [base18]             MAPE=  34.88%  med=  24.71%  sMAPE=  28.03%  95%CI=[24.91,45.46]
+  GBDT 300/4/0.05 [base18]           MAPE=  24.34%  med=  20.86%  sMAPE=  20.56%  95%CI=[17.26,32.29]
+
+分套件误差 (GBDT best model, base18):
+  MiBench                            MAPE=  30.67%  med=  27.07%  sMAPE=  26.02%  95%CI=[21.57,41.01]
+  SD-VBS                             MAPE=  20.94%  med=  14.51%  sMAPE=  17.22%  95%CI=[ 7.26,38.70]
+  SPEC                               MAPE=  14.66%  med=   8.90%  sMAPE=  12.68%  95%CI=[ 4.36,28.52]
+  加权核对: 24.34% (seed=0 总体 24.34%)
+  诊断 [base18]: 共同偏置=+0.0721 dex, oracle 去偏 MAPE=17.10%, log-log slope=1.002
+
+逐程序结果已写入 /mnt/WD_6T/anjf/PMU/paper1/Round1Review/Revision_v1/experiments/holdout_base_source.csv
+
+总用时 29s

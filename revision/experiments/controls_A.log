@@ -1,0 +1,20 @@
+数据: 159 程序, 15900 phases, 测试 30 程序
+
+=== A. 同测试集 2x2 (30 个 held-out 程序) ===
+  常数基线 (held-out 训练集)                          n=30  MAPE=  27.98%
+  held-out, 18 特征                              n=30  MAPE=  20.37%
+  held-out, 33 特征                              n=30  MAPE=  14.51%
+    ... LOPO LOPO, 18 特征 (同 30 程序) 10/30
+    ... LOPO LOPO, 18 特征 (同 30 程序) 20/30
+    ... LOPO LOPO, 18 特征 (同 30 程序) 30/30
+  LOPO, 18 特征 (同 30 程序)                        n=30  MAPE=  17.17%
+    ... LOPO LOPO, 33 特征 (同 30 程序) 10/30
+    ... LOPO LOPO, 33 特征 (同 30 程序) 20/30
+    ... LOPO LOPO, 33 特征 (同 30 程序) 30/30
+  LOPO, 33 特征 (同 30 程序)                        n=30  MAPE=  15.47%
+  配对 bootstrap (APE18 - APE33, 正值=33 特征更好):
+  Δ vs base [held-out 30               ] =  +5.87 pp  95% CI [ +2.04, +10.72]  positive 0.9998  (n_boot=5000, seed=0)
+  Δ vs base [matched-LOPO 30           ] =  +1.70 pp  95% CI [ -1.46,  +5.19]  positive 0.8414  (n_boot=5000, seed=0)
+  逐程序 APE 已写入 ../Round1Review/Revision_v1/experiments/matched_lopo_per_program.csv
+
+总用时 1139s

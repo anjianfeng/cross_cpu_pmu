@@ -1,0 +1,121 @@
+matched-LOPO: 1/30 adpcm_decode
+matched-LOPO: 2/30 adpcm_encode
+matched-LOPO: 3/30 aes
+matched-LOPO: 4/30 basicmath
+matched-LOPO: 5/30 bitcount
+matched-LOPO: 6/30 blowfish
+matched-LOPO: 7/30 crc
+matched-LOPO: 8/30 dijkstra
+matched-LOPO: 9/30 disparity
+matched-LOPO: 10/30 fft
+matched-LOPO: 11/30 gsm
+matched-LOPO: 12/30 localization
+matched-LOPO: 13/30 mser
+matched-LOPO: 14/30 patricia
+matched-LOPO: 15/30 qsort
+matched-LOPO: 16/30 sha
+matched-LOPO: 17/30 sift
+matched-LOPO: 18/30 spec_deepsjeng
+matched-LOPO: 19/30 spec_gcc
+matched-LOPO: 20/30 spec_lbm
+matched-LOPO: 21/30 spec_leela
+matched-LOPO: 22/30 spec_mcf
+matched-LOPO: 23/30 spec_nab
+matched-LOPO: 24/30 spec_xz
+matched-LOPO: 25/30 stitch
+matched-LOPO: 26/30 stringsearch
+matched-LOPO: 27/30 susan
+matched-LOPO: 28/30 svm
+matched-LOPO: 29/30 texture_synthesis
+matched-LOPO: 30/30 tracking
+held-out: 1/30 adpcm_decode
+held-out: 2/30 adpcm_encode
+held-out: 3/30 aes
+held-out: 4/30 basicmath
+held-out: 5/30 bitcount
+held-out: 6/30 blowfish
+held-out: 7/30 crc
+held-out: 8/30 dijkstra
+held-out: 9/30 disparity
+held-out: 10/30 fft
+held-out: 11/30 gsm
+held-out: 12/30 localization
+held-out: 13/30 mser
+held-out: 14/30 patricia
+held-out: 15/30 qsort
+held-out: 16/30 sha
+held-out: 17/30 sift
+held-out: 18/30 spec_deepsjeng
+held-out: 19/30 spec_gcc
+held-out: 20/30 spec_lbm
+held-out: 21/30 spec_leela
+held-out: 22/30 spec_mcf
+held-out: 23/30 spec_nab
+held-out: 24/30 spec_xz
+held-out: 25/30 stitch
+held-out: 26/30 stringsearch
+held-out: 27/30 susan
+held-out: 28/30 svm
+held-out: 29/30 texture_synthesis
+held-out: 30/30 tracking
+{
+  "n_programs": 159,
+  "n_query_programs": 30,
+  "n_features": 18,
+  "k": 1000,
+  "protocols": {
+    "matched-LOPO": {
+      "median_nn1_distance": {
+        "median": 1.4610344667525896,
+        "q25": 1.1278462295829343,
+        "q75": 1.8208483177065633,
+        "mean": 1.810140088131569
+      },
+      "median_knn_distance": {
+        "median": 3.152270331110942,
+        "q25": 2.987376575226204,
+        "q75": 3.9539799256056374,
+        "mean": 4.284833711845383
+      },
+      "median_same_suite_fraction": {
+        "median": 0.1665,
+        "q25": 0.102875,
+        "q75": 0.23099999999999998,
+        "mean": 0.15791666666666665
+      },
+      "median_distinct_programs": {
+        "median": 38.75,
+        "q25": 33.0,
+        "q75": 43.5,
+        "mean": 38.1
+      }
+    },
+    "held-out": {
+      "median_nn1_distance": {
+        "median": 1.7009492346200883,
+        "q25": 1.3256634881856193,
+        "q75": 2.179802718364794,
+        "mean": 2.0607956355848063
+      },
+      "median_knn_distance": {
+        "median": 3.354097317453993,
+        "q25": 3.111892741171954,
+        "q75": 3.9880357358871747,
+        "mean": 4.350282694494906
+      },
+      "median_same_suite_fraction": {
+        "median": 0.0,
+        "q25": 0.0,
+        "q75": 0.0,
+        "mean": 0.0
+      },
+      "median_distinct_programs": {
+        "median": 34.5,
+        "q25": 32.25,
+        "q75": 39.0,
+        "mean": 35.96666666666667
+      }
+    }
+  },
+  "elapsed_seconds": 3.123270034790039
+}

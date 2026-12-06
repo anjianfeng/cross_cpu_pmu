@@ -1,0 +1,30 @@
+数据: 159 程序, 15900 phases, 测试 30 程序
+
+=== B. Leave-one-suite-out 五折 ===
+  折内训练集规模: LLVM-only 折 n=99 (v2 正文/图误写为 101)
+  test=PolyBench, 18 特征                        n=30  MAPE=  29.29%
+  test=PolyBench, 33 特征                        n=30  MAPE=  26.78%
+  Δ vs base [LOSO fold PolyBench       ] =  +2.51 pp  95% CI [ -2.05,  +7.83]  positive 0.8368  (n_boot=5000, seed=0)
+  fold PolyBench n=30  18= 29.29%  33= 26.78%  Δ=+2.51 CI=[-2.05,+7.83]
+  test=MiBench, 18 特征                          n=15  MAPE=  19.73%
+  test=MiBench, 33 特征                          n=15  MAPE=  16.26%
+  Δ vs base [LOSO fold MiBench         ] =  +3.47 pp  95% CI [ -0.21,  +7.25]  positive 0.9644  (n_boot=5000, seed=0)
+  fold MiBench   n=15  18= 19.73%  33= 16.26%  Δ=+3.47 CI=[-0.21,+7.25]
+  test=SD-VBS, 18 特征                           n=8   MAPE=  17.23%
+  test=SD-VBS, 33 特征                           n=8   MAPE=  13.18%
+  Δ vs base [LOSO fold SD-VBS          ] =  +4.05 pp  95% CI [ -2.75, +10.22]  positive 0.8920  (n_boot=5000, seed=0)
+  fold SD-VBS    n=8   18= 17.23%  33= 13.18%  Δ=+4.05 CI=[-2.75,+10.22]
+  test=SPEC, 18 特征                             n=7   MAPE=  21.24%
+  test=SPEC, 33 特征                             n=7   MAPE=  13.52%
+  Δ vs base [LOSO fold SPEC            ] =  +7.72 pp  95% CI [ -2.07, +23.44]  positive 0.8448  (n_boot=5000, seed=0)
+  fold SPEC      n=7   18= 21.24%  33= 13.52%  Δ=+7.72 CI=[-2.07,+23.44]
+  test=LLVM, 18 特征                             n=99  MAPE=  24.65%
+  test=LLVM, 33 特征                             n=99  MAPE=  19.90%
+  Δ vs base [LOSO fold LLVM            ] =  +4.75 pp  95% CI [ +1.21,  +8.48]  positive 0.9960  (n_boot=5000, seed=0)
+  fold LLVM      n=99  18= 24.65%  33= 19.90%  Δ=+4.75 CI=[+1.21,+8.48]
+  18 特征: mean=22.43%  sd=4.68%  min=17.23  max=29.29
+  33 特征: mean=17.93%  sd=5.63%  min=13.18  max=26.78
+  Δ(折均值) = +4.50 pp
+  逐折逐程序 APE 已写入 ../Round1Review/Revision_v1/experiments/loso_per_program.csv
+
+总用时 141s

@@ -1,0 +1,35 @@
+held-out: 训练 129 程序, 测试 30 程序 {'MiBench': 15, 'SD-VBS': 8, 'SPEC': 7}, 15900 phases, 33 特征
+data=data/phase_ir  features=33  n_train=129
+
+  (训练集常数比值 = 10^0.3602 = 2.292)
+  常数比值基线                             MAPE=  27.98%  med=  24.68%  sMAPE=  24.99%  95%CI=[22.31,33.78]
+  Ridge α=1 [base18]                 MAPE=  25.97%  med=  18.32%  sMAPE=  21.72%  95%CI=[17.60,35.86]
+  Lasso α=0.001 [base18]             MAPE=  24.82%  med=  17.64%  sMAPE=  21.25%  95%CI=[17.53,32.98]
+  GBDT 300/4/0.05 [base18]           MAPE=  20.37%  med=  14.22%  sMAPE=  18.25%  95%CI=[14.88,26.67]
+
+分套件误差 (GBDT best model, base18):
+  MiBench                            MAPE=  21.38%  med=  16.77%  sMAPE=  20.21%  95%CI=[15.97,27.25]
+  SD-VBS                             MAPE=  19.95%  med=  14.97%  sMAPE=  16.99%  95%CI=[ 8.59,33.39]
+  SPEC                               MAPE=  18.70%  med=  10.24%  sMAPE=  15.48%  95%CI=[ 5.74,37.66]
+  加权核对: 20.37% (seed=0 总体 20.37%)
+  诊断 [base18]: 共同偏置=+0.0497 dex, oracle 去偏 MAPE=14.79%, log-log slope=1.020
+  Ridge α=1 [rich33]                 MAPE=  23.06%  med=  19.66%  sMAPE=  20.47%  95%CI=[16.51,31.10]
+  Lasso α=0.001 [rich33]             MAPE=  21.44%  med=  19.20%  sMAPE=  19.47%  95%CI=[15.61,27.78]
+  GBDT 300/4/0.05 [rich33]           MAPE=  14.51%  med=  13.03%  sMAPE=  13.73%  95%CI=[10.69,19.05]
+
+分套件误差 (GBDT best model, rich33):
+  MiBench                            MAPE=  17.09%  med=  16.35%  sMAPE=  16.57%  95%CI=[12.72,21.44]
+  SD-VBS                             MAPE=  13.69%  med=   6.65%  sMAPE=  11.81%  95%CI=[ 4.73,26.91]
+  SPEC                               MAPE=   9.90%  med=   6.71%  sMAPE=   9.85%  95%CI=[ 4.13,16.31]
+  加权核对: 14.51% (seed=0 总体 14.51%)
+  诊断 [rich33]: 共同偏置=+0.0233 dex, oracle 去偏 MAPE=12.80%, log-log slope=1.010
+
+配对 bootstrap (base18 - rich33, 正值=33 特征更好; 5000 次, seed=0):
+  all        n=30 Δ= +5.87 pp  95% CI [ +2.04, +10.72]  positive=0.9998
+  MiBench    n=15 Δ= +4.30 pp  95% CI [ +0.35,  +8.51]  positive=0.9846
+  SD-VBS     n=8  Δ= +6.26 pp  95% CI [ +1.16, +11.92]  positive=0.9956
+  SPEC       n=7  Δ= +8.79 pp  95% CI [ -1.45, +25.84]  positive=0.8754
+
+逐程序结果已写入 /mnt/WD_6T/anjf/PMU/paper1/Round1Review/Revision_v1/experiments/holdout_rich_same_source.csv
+
+总用时 75s

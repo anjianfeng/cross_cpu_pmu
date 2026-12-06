@@ -1,10 +1,10 @@
-# Top-Down Microarchitecture Counters as Transferable Features for Cross-Architecture Execution Time Prediction
+# Evaluating PMU Feature Effects under Pooled and Cross-Suite Evaluation Protocols: An Observational Study
 
-本目录包含复现论文实验所需的全部脚本与目录结构。核心发现：**x86 top-down 微架构计数器是跨套件可迁移特征**——在 Intel Golden Cove (8-wide OoO) → FT-D2000 FTC663 (3–4-wide OoO, ARMv8) 映射上，held-out 跨套件增益 9.83 pp vs LOPO 套内增益 0.79 pp（12.5× asymmetry），bootstrap 95% CI [+2.04, +10.72] pp（配对 p < 0.002）。
+本目录包含复现论文实验所需的全部脚本与目录结构。修订稿使用同一 159 程序 rich 聚合表进行主对照：held-out base18/rich33 MAPE 为 20.37%/14.51%，配对增益 5.87 pp（95% CI [+2.04, +10.72]）；完整 LOPO 为 17.97%/17.38%，配对增益 0.59 pp（95% CI [−1.08, +2.30]）。同一 30 个查询程序上的直接跨协议差值为 4.16 pp（95% CI [−0.70, +9.69]），区间跨零。因此，结果支持所报告 held-out 对照中的组合特征收益，但不确认统计不对称、top-down 单独作用或通用跨套件迁移性。
 
 实验目标：在源平台（x86）采集被测程序的 PMU 硬件性能计数，训练学习模型，预测同一程序在目标平台（飞腾 D2000 ARM）上的运行周期数（cycles）。
 
-> **核心思路（Transferable Features）**：将程序切分为 phase（每累计 5000 个基本块），在每个 phase 上用 clang `-fsanitize-coverage=trace-pc` 插桩采集 6 个通用硬件事件 + 15 个 Intel top-down 富特征，再按动态指令进度对齐两平台数据，训练 GBDT 模型预测 ARM cycles / x86 cycles 的比值。top-down counters 捕捉架构层面的瓶颈分类（`topdown_mem_bound` 等），这些分类对具体算法实现是 suite-invariant 的——SPEC 和 LLVM 中 `topdown_mem_bound` 高的程序，在 FTC663 上承受相同比例的 slowdown，因此能跨套件迁移。
+> **核心思路（Protocol-Controlled Evaluation）**：将程序切分为 phase（每累计 5000 个基本块），用 clang `-fsanitize-coverage=trace-pc` 插桩采集通用硬件事件、IR 结构特征和 15 个 top-down/cache/memory 富特征，再按动态指令进度对齐两平台数据，训练 GBDT 模型预测 ARM cycles / x86 cycles 的比值。研究重点是使用同源数据、相同查询程序、特征消融、安慰剂和训练池对照检验特征效应，而不是预设某一特征族必然 suite-invariant。
 
 > **分工**：本目录（`openlab/`）只放复现实验所需的脚本与数据；论文本身的
 > Markdown 源文件、插图与 PDF 构建脚本位于同级目录 `paper/`
@@ -37,6 +37,7 @@ openlab/
 │   ├── polybench/             #   整程序级 PolyBench PMU 数据（30 程序，已包含）
 │   └── spec/                  #   整程序级 SPEC PMU 数据（9 程序，已包含）
 ├── scripts/                   # 全部实验脚本
+├── revision/                  # 修订稿专项分析（配对协议、对照、DTW 形状诊断、图件重建）
 └── doc/                       # 过程记录（reviews/ 三批实验日志、gap_analysis.md、
                                # experiment_log.md 等）
 ```
@@ -64,6 +65,20 @@ openlab/
 >   运行清单）为采集元数据，同样已包含。
 >
 > `benchmarks/` 下的子目录为空（仅含 `.gitkeep`），需按下文说明下载基准程序。
+
+## 修订稿专项实验（revision/）
+
+修订阶段新增的同源审计与对照实验位于 `revision/`，只依赖本仓库数据，可独立运行：
+
+```bash
+python3 revision/experiments/analyze_matched.py           # 配对跨协议统计
+python3 revision/experiments/make_revision_figures.py     # 重建 Fig. 1/2/5/6/8
+python3 revision/experiments/density_check.py --k 1000    # 邻域诊断（约 3 秒）
+python3 revision/experiments/gbdt_lr_sweep.py             # 54 组 GBDT 扫描（约 21 分钟）
+python3 revision/experiments/run_controls.py              # placebo/LOSO/训练池对照（约 19 分钟）
+```
+
+输入文件、归档结果与结果口径见 `revision/README.md`。
 
 ---
 
@@ -246,13 +261,15 @@ python3 -W ignore scripts/analyze_phase.py --data data/phase_ir_rich --rich
 > # → 5 seeds mean=15.00%, SD=0.45%
 >
 > # LOPO 套内结果（论文 Table 6）
-> python3 -W ignore scripts/lopo_table.py --agg rich
-> # → LOPO GBDT rich33 = 17.38%（论文 17.40%，差 0.02 来自 CSV 浮点舍入）
+> python3 -W ignore scripts/lopo_table.py --agg rich \
+>     --exclude multi_ncut llvm_paq8p_paq8p
+> # → 同源159程序 LOPO GBDT base18/rich33 = 17.97%/17.38%，paired gain 0.59 pp
 > ```
 >
-> 三个命令合计约 5 分钟（LOPO 逐程序训练 159 折约 8 分钟，bootstrap 约 2.5 分钟）。
-> Transferability Asymmetry：held-out 增益 9.83 pp / LOPO 增益 0.79 pp = 12.5×，
-> CI 不包含零，确认 top-down counters 是跨套件可迁移特征。
+> 运行时间取决于 CPU 与并行设置；LOPO 可用 `--jobs` 调整并行度，请以实际日志为准。
+> 修订稿不再使用跨聚合表计算的 9.83 pp、4.30 pp 或 12.5× 作为特征效应。
+> 同源 paired held-out 增益为 5.87 pp；同源 full-LOPO 增益为 0.59 pp且 CI 跨零；
+> same-query 直接跨协议差值为 4.16 pp且 CI 跨零，不构成统计确认的不对称或迁移性证明。
 
 ### 其他分析脚本
 
@@ -287,7 +304,7 @@ print('逐程序平均 APE: 复算 %.2f%%  归档 %.2f%%' % (sum(a)/len(a), sum(
 "
 ```
 
-期望两者一致（LOPO 17.40%）。
+对 rich33/GBDT 行取逐程序平均时，期望与归档值一致（LOPO 17.38%）。
 
 ---
 

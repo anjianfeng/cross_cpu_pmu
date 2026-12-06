@@ -1,0 +1,12 @@
+数据: 159 程序, 15900 phases, 测试 30 程序
+
+=== E. 训练集构成 (held-out 协议) ===
+  LLVM 99: n=99  PolyBench 0, MiBench 0, SD-VBS 0, SPEC 0, LLVM 99
+  train=LLVM 99, 18 特征                         n=30  MAPE=  14.88%
+  train=LLVM 99, 33 特征                         n=30  MAPE=  14.66%
+  balanced 60: n=60  PolyBench 30, MiBench 0, SD-VBS 0, SPEC 0, LLVM 30
+  balanced: PolyBench 30, MiBench 0, SD-VBS 0, SPEC 0, LLVM 30
+  train=balanced 60, 18 特征                     n=30  MAPE=  21.21%
+  train=balanced 60, 33 特征                     n=30  MAPE=  20.75%
+
+总用时 34s
