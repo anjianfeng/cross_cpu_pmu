@@ -16,6 +16,7 @@ revision/
 │   ├── density_check.py             # 局部邻域几何诊断
 │   ├── gbdt_lr_sweep.py             # 54 组 GBDT 学习率/深度/树数扫描
 │   ├── run_controls.py              # placebo、LOSO 与训练池对照
+│   ├── nested_loso.py               # 五外层套件折 × 五内层程序折的嵌套验证
 │   └── *.csv / *.json / *.log       # 归档结果与运行日志
 └── figures/                         # make_revision_figures.py 生成
 ```
@@ -52,6 +53,13 @@ python3 revision/experiments/gbdt_lr_sweep.py
 
 # 5. placebo / LOSO / 训练池对照（约 19 分钟）
 python3 revision/experiments/run_controls.py
+
+# 6. Nested LOSO（5 个外层套件折、5 个内层程序折、54 组网格、两种特征集）
+python3 revision/experiments/nested_loso.py --jobs 12 --inner-folds 5 --n-boot 5000
+#    → nested_loso_inner_cv.csv：540 组内层 CV 汇总（共 2700 次拟合）
+#    → nested_loso_per_program.csv：159 个外层测试程序的配对预测与 APE
+#    → nested_loso_fold_summary.csv / nested_loso_aggregate.csv
+#    → nested_loso_results.md / nested_loso_tables.tex / nested_loso_summary.json
 ```
 
 `density_check.py` 的 `--k 200` 与 `--k 500` 敏感性结果已归档在 `experiments/density_k200/` 和 `experiments/density_k500/`。
@@ -63,4 +71,4 @@ python3 revision/experiments/run_controls.py
 - full LOPO：17.9669% → 17.3793%，配对增益 0.5876 pp，95% CI [-1.0833,+2.2953]。
 - same-query 跨协议差：A=+4.1637 pp，95% CI [-0.7008,+9.6854]，区间跨零。
 - DTW 仅报告轨迹相关性（159 程序，均值 0.318642→0.353741，83 提升/76 未提升）；不同 ARM 真值下的 MAPE 对比已撤回，未在本目录中复现。
-- 所有估计均为探索性结果，条件于固定划分与调参/选择过程，不构成独立嵌套验证。
+- 上述固定划分估计均为探索性结果，条件于调参/选择过程；`nested_loso.py` 另行提供训练集内调参、套件外测试的嵌套验证，两者不得混为同一估计。

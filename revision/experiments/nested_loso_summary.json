@@ -1,0 +1,282 @@
+{
+  "design": {
+    "outer_folds": 5,
+    "inner_folds": 5,
+    "configurations": 54,
+    "inner_model_fits": 2700,
+    "final_outer_model_fits": 10,
+    "feature_sets": {
+      "base18": 18,
+      "rich33": 33
+    },
+    "inner_split": "suite-stratified program-grouped CV",
+    "bootstrap": {
+      "n_boot": 5000,
+      "seed": 0,
+      "unit": "program"
+    },
+    "gbdt": {
+      "subsample": 0.8,
+      "random_state": 0,
+      "loss": "squared_error"
+    }
+  },
+  "data": {
+    "path": "data/phase_rich.csv.gz",
+    "sha256": "1ca034b5ecb14027a1533528c69d9717058391989493947dfb5cdad069160fad",
+    "programs": 159,
+    "phases": 15900,
+    "suite_counts": {
+      "PolyBench": 30,
+      "MiBench": 15,
+      "SD-VBS": 8,
+      "SPEC": 7,
+      "LLVM": 99
+    }
+  },
+  "environment": {
+    "python": "3.13.2",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1"
+  },
+  "pooled": {
+    "aggregation": "Pooled outer predictions",
+    "n": 159,
+    "base_mape": 24.46175835263615,
+    "base_ci_lo": 21.005079381516772,
+    "base_ci_hi": 28.012030182527692,
+    "rich_mape": 20.000857978164337,
+    "rich_ci_lo": 16.915213069942407,
+    "rich_ci_hi": 23.26851688009692,
+    "gain_pp": 4.46090037447181,
+    "gain_ci_lo": 2.2079882373675566,
+    "gain_ci_hi": 6.724866097136916,
+    "gain_positive_fraction": 1.0
+  },
+  "macro": {
+    "aggregation": "Macro average over five suites",
+    "n": 5,
+    "base_mape": 22.088308727613292,
+    "rich_mape": 17.244804201686538,
+    "gain_pp": 4.843504525926754,
+    "base_sd": 7.063726702129119,
+    "rich_sd": 6.655987905418606,
+    "gain_sd": 0.7681748202099781
+  },
+  "outer_folds": [
+    {
+      "outer_suite": "PolyBench",
+      "n_programs": 30,
+      "base_mape": 33.542584831820164,
+      "base_ci_lo": 25.319637677434688,
+      "base_ci_hi": 41.620057243443945,
+      "rich_mape": 27.517901276143593,
+      "rich_ci_lo": 20.43674772664646,
+      "rich_ci_hi": 34.58362162466198,
+      "gain_pp": 6.024683555676569,
+      "gain_ci_lo": 1.2048719679711661,
+      "gain_ci_hi": 11.732763375630952,
+      "gain_positive_fraction": 0.9944
+    },
+    {
+      "outer_suite": "MiBench",
+      "n_programs": 15,
+      "base_mape": 20.226128203259147,
+      "base_ci_lo": 12.254300209248557,
+      "base_ci_hi": 31.144700741229595,
+      "rich_mape": 15.695144554205891,
+      "rich_ci_lo": 10.22111549666161,
+      "rich_ci_hi": 21.778108593254817,
+      "gain_pp": 4.530983649053261,
+      "gain_ci_lo": -0.49760173127066926,
+      "gain_ci_hi": 11.032980443340014,
+      "gain_positive_fraction": 0.9514
+    },
+    {
+      "outer_suite": "SD-VBS",
+      "n_programs": 8,
+      "base_mape": 17.529740315450344,
+      "base_ci_lo": 8.958172670735477,
+      "base_ci_hi": 26.702400385325575,
+      "rich_mape": 12.687454357352992,
+      "rich_ci_lo": 5.148745143028255,
+      "rich_ci_hi": 25.344609865477842,
+      "gain_pp": 4.8422859580973485,
+      "gain_ci_lo": -3.719441757093552,
+      "gain_ci_hi": 13.188559680899553,
+      "gain_positive_fraction": 0.8656
+    },
+    {
+      "outer_suite": "SPEC",
+      "n_programs": 7,
+      "base_mape": 15.604932075261859,
+      "base_ci_lo": 5.630648821859644,
+      "base_ci_hi": 29.062855352057785,
+      "rich_mape": 10.699521567178058,
+      "rich_ci_lo": 5.176390435670744,
+      "rich_ci_hi": 16.285005820887314,
+      "gain_pp": 4.9054105080838,
+      "gain_ci_lo": -2.112220536371963,
+      "gain_ci_hi": 14.601311503593953,
+      "gain_positive_fraction": 0.872
+    },
+    {
+      "outer_suite": "LLVM",
+      "n_programs": 99,
+      "base_mape": 23.53815821227495,
+      "base_ci_lo": 19.21364647071314,
+      "base_ci_hi": 28.22883510133585,
+      "rich_mape": 19.62399925355215,
+      "rich_ci_lo": 15.640905915143415,
+      "rich_ci_hi": 24.243021328780248,
+      "gain_pp": 3.9141589587227923,
+      "gain_ci_lo": 0.9461061600678176,
+      "gain_ci_hi": 6.966809281337534,
+      "gain_positive_fraction": 0.9942
+    }
+  ],
+  "selected_configurations": [
+    {
+      "outer_suite": "PolyBench",
+      "feature_set": "base18",
+      "n_train_programs": 129,
+      "n_test_programs": 30,
+      "n_train_phases": 12900,
+      "n_test_phases": 3000,
+      "selected_config": "500/3/0.01",
+      "n_estimators": 500,
+      "max_depth": 3,
+      "learning_rate": 0.01,
+      "inner_mape": 15.878037076167491,
+      "outer_mape": 33.542584831820164
+    },
+    {
+      "outer_suite": "PolyBench",
+      "feature_set": "rich33",
+      "n_train_programs": 129,
+      "n_test_programs": 30,
+      "n_train_phases": 12900,
+      "n_test_phases": 3000,
+      "selected_config": "200/3/0.05",
+      "n_estimators": 200,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "inner_mape": 15.383810137928013,
+      "outer_mape": 27.517901276143593
+    },
+    {
+      "outer_suite": "MiBench",
+      "feature_set": "base18",
+      "n_train_programs": 144,
+      "n_test_programs": 15,
+      "n_train_phases": 14400,
+      "n_test_phases": 1500,
+      "selected_config": "500/4/0.03",
+      "n_estimators": 500,
+      "max_depth": 4,
+      "learning_rate": 0.03,
+      "inner_mape": 16.07333574360065,
+      "outer_mape": 20.226128203259147
+    },
+    {
+      "outer_suite": "MiBench",
+      "feature_set": "rich33",
+      "n_train_programs": 144,
+      "n_test_programs": 15,
+      "n_train_phases": 14400,
+      "n_test_phases": 1500,
+      "selected_config": "300/4/0.03",
+      "n_estimators": 300,
+      "max_depth": 4,
+      "learning_rate": 0.03,
+      "inner_mape": 16.38210541877705,
+      "outer_mape": 15.695144554205891
+    },
+    {
+      "outer_suite": "SD-VBS",
+      "feature_set": "base18",
+      "n_train_programs": 151,
+      "n_test_programs": 8,
+      "n_train_phases": 15100,
+      "n_test_phases": 800,
+      "selected_config": "500/4/0.03",
+      "n_estimators": 500,
+      "max_depth": 4,
+      "learning_rate": 0.03,
+      "inner_mape": 16.641352133134177,
+      "outer_mape": 17.529740315450344
+    },
+    {
+      "outer_suite": "SD-VBS",
+      "feature_set": "rich33",
+      "n_train_programs": 151,
+      "n_test_programs": 8,
+      "n_train_phases": 15100,
+      "n_test_phases": 800,
+      "selected_config": "200/5/0.1",
+      "n_estimators": 200,
+      "max_depth": 5,
+      "learning_rate": 0.1,
+      "inner_mape": 16.445117387694314,
+      "outer_mape": 12.687454357352992
+    },
+    {
+      "outer_suite": "SPEC",
+      "feature_set": "base18",
+      "n_train_programs": 152,
+      "n_test_programs": 7,
+      "n_train_phases": 15200,
+      "n_test_phases": 700,
+      "selected_config": "300/3/0.1",
+      "n_estimators": 300,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "inner_mape": 16.807144212702866,
+      "outer_mape": 15.604932075261859
+    },
+    {
+      "outer_suite": "SPEC",
+      "feature_set": "rich33",
+      "n_train_programs": 152,
+      "n_test_programs": 7,
+      "n_train_phases": 15200,
+      "n_test_phases": 700,
+      "selected_config": "300/5/0.03",
+      "n_estimators": 300,
+      "max_depth": 5,
+      "learning_rate": 0.03,
+      "inner_mape": 16.478337259581668,
+      "outer_mape": 10.699521567178058
+    },
+    {
+      "outer_suite": "LLVM",
+      "feature_set": "base18",
+      "n_train_programs": 60,
+      "n_test_programs": 99,
+      "n_train_phases": 6000,
+      "n_test_phases": 9900,
+      "selected_config": "300/3/0.02",
+      "n_estimators": 300,
+      "max_depth": 3,
+      "learning_rate": 0.02,
+      "inner_mape": 18.084736508895347,
+      "outer_mape": 23.53815821227495
+    },
+    {
+      "outer_suite": "LLVM",
+      "feature_set": "rich33",
+      "n_train_programs": 60,
+      "n_test_programs": 99,
+      "n_train_phases": 6000,
+      "n_test_phases": 9900,
+      "selected_config": "500/4/0.02",
+      "n_estimators": 500,
+      "max_depth": 4,
+      "learning_rate": 0.02,
+      "inner_mape": 17.907299598584174,
+      "outer_mape": 19.62399925355215
+    }
+  ],
+  "elapsed_s": 3240.309638261795
+}
